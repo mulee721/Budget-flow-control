@@ -30,6 +30,7 @@
             </div>
 
             <!-- Error messages -->
+            <div id="error-general" class="hidden text-red-400 text-sm mt-1"></div>
             <div id="error-username" class="hidden text-red-400 text-xs mt-1"></div>
             <div id="error-password" class="hidden text-red-400 text-xs mt-1"></div>
             <div id="error-confirm" class="hidden text-red-400 text-xs mt-1"></div>
@@ -39,18 +40,35 @@
                     <label class="block text-sm font-medium text-gray-400 mb-2">Username</label>
                     <input type="text" name="username" id="username"
                         class="w-full bg-gray-900/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition">
-                    <div id="error-username" class="hidden text-red-400 text-xs mt-1"></div>
                 </div>
                 <div>
                     <label class="block text-sm font-medium text-gray-400 mb-2">Password</label>
-                    <input type="password" name="password" id="password"
-                        class="w-full bg-gray-900/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition">
+                    <div class="relative">
+                    <input type="password" name="password" id="html-reg-password"
+                        class="w-full bg-gray-900/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition pr-10">
+                    <button type="button" onclick="togglePassword('html-reg-password', 'html-reg-eye')"
+                            class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white transition">
+                        <svg id="html-reg-eye" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                        </svg>
+                    </button>
+                </div>
                     <div id="error-password" class="hidden text-red-400 text-xs mt-1"></div>
                 </div>
                 <div>
                     <label class="block text-sm font-medium text-gray-400 mb-2">Confirm Password</label>
-                    <input type="password" name="confirm_password" id="confirm_password"
-                        class="w-full bg-gray-900/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition">
+                    <div class="relative">
+                    <input type="password" name="confirm_password" id="html-reg-confirm-password"
+                        class="w-full bg-gray-900/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition pr-10">
+                    <button type="button" onclick="togglePassword('html-reg-confirm-password', 'html-reg-confirm-eye')"
+                            class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white transition">
+                        <svg id="html-reg-confirm-eye" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                        </svg>
+                    </button>
+                </div>
                     <div id="error-confirm" class="hidden text-red-400 text-xs mt-1"></div>
                 </div>
 
@@ -65,6 +83,10 @@
                     Already have an account? <a href="login.html"
                         class="text-blue-400 hover:text-blue-300 font-medium">Login here</a>
                 </p>
+                <p class="text-gray-500 text-xs mt-3">
+                    Having connection issues? <a href="../register.php"
+                        class="text-blue-400 hover:text-blue-300 font-sm underline">Use simple registration</a>
+                </p>
             </div>
         </div>
     </div>
@@ -75,7 +97,7 @@
 
             const username = document.getElementById('username').value;
             const password = document.getElementById('password').value;
-            const confirm_password = document.getElementById('confirm_password').value;
+            const confirm_password = document.getElementById('html-reg-confirm-password').value;
             const successDiv = document.getElementById('success-message');
 
             // Clear previous errors
@@ -83,6 +105,14 @@
                 el.classList.add('hidden');
                 el.textContent = '';
             });
+
+            // Detect file:// protocol and warn
+            if (window.location.protocol === 'file:') {
+                const generalEl = document.getElementById('error-general');
+                generalEl.textContent = 'Please open this page through XAMPP (http://localhost/...), not by double-clicking the file.';
+                generalEl.classList.remove('hidden');
+                return;
+            }
 
             try {
                 const response = await fetch('../api/register.php', {
@@ -111,8 +141,23 @@
                 }
             } catch (error) {
                 console.error('Error:', error);
+                const generalEl = document.getElementById('error-general');
+                generalEl.textContent = 'Connection error. Make sure XAMPP Apache is running and you are using http://localhost/...';
+                generalEl.classList.remove('hidden');
             }
         });
+
+        function togglePassword(inputId, eyeId) {
+            const input = document.getElementById(inputId);
+            const eye = document.getElementById(eyeId);
+            if (input.type === "password") {
+                input.type = "text";
+                eye.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.542 7a10.025 10.025 0 01-4.132 5.411m0 0L9.88 9.88m-3.29 3.29l-3.59-3.59A9.95 9.95 0 013 5c0-4.478 2.943-8.268 7-9.542a9.97 9.97 0 013.029-1.563m-3.029 7.532l-3.29 3.29" />';
+            } else {
+                input.type = "password";
+                eye.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />';
+            }
+        }
     </script>
 
 </body>

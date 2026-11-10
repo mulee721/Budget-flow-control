@@ -3,6 +3,8 @@
 // Returns JSON response
 
 header('Content-Type: application/json');
+error_reporting(E_ALL);
+ini_set('display_errors', 0); // Don't expose PHP errors to client; return JSON instead
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -11,10 +13,10 @@ if (session_status() === PHP_SESSION_NONE) {
 require_once '../includes/db.php';
 require_once '../includes/functions.php';
 
+$response = ['success' => false, 'errors' => [], 'message' => ''];
+
 // Get JSON input
 $input = json_decode(file_get_contents('php://input'), true);
-
-$response = ['success' => false, 'errors' => [], 'message' => ''];
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $username = clean_input($input['username'] ?? '');
@@ -36,10 +38,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     // Check if username already exists
     if (empty($response['errors'])) {
-        $stmt = $pdo->prepare("SELECT id FROM users WHERE username = ?");
-        $stmt->execute([$username]);
-        if ($stmt->fetch()) {
-            $response['errors']['username'] = "Username already taken";
+        try {
+            $stmt = $pdo->prepare("SELECT id FROM users WHERE username = ?");
+            $stmt->execute([$username]);
+            if ($stmt->fetch()) {
+                $response['errors']['username'] = "Username already taken";
+            }
+        } catch (PDOException $e) {
+            $response['errors']['general'] = "Database error: " . $e->getMessage();
         }
     }
 
@@ -52,7 +58,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $response['success'] = true;
             $response['message'] = "Registration successful! You can now login.";
         } catch (PDOException $e) {
-            $response['errors']['general'] = "Error: " . $e->getMessage();
+            $response['errors']['general'] = "Database error: " . $e->getMessage();
         }
     }
 } else {

@@ -8,6 +8,12 @@ $categories = $pdo->query("SELECT * FROM categories ORDER BY name")->fetchAll();
 // --- Logic ---
 // 1. Handle Allocation Adding
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['add_allocation'])) {
+    // CSRF validation
+    if (!validate_csrf_token($_POST['csrf_token'] ?? '')) {
+        $_SESSION['csrf_error'] = "Invalid security token. Please try again.";
+        redirect('dashboard.php');
+    }
+
     $name = clean_input($_POST['allocation_name']);
     $amount = clean_input($_POST['allocation_amount']);
     $category_id = clean_input($_POST['category_id']);
@@ -46,8 +52,8 @@ $stmt = $pdo->prepare("
 ");
 $stmt->execute([$_SESSION['user_id']]);
 $allocations = $stmt->fetchAll();
-// 5. Calculate Total Allocation (Include DELETED items to keep the 'Remaining' logic consistent)
-$stmt = $pdo->prepare("SELECT SUM(amount) FROM budget_allocations WHERE user_id = ?");
+// 5. Calculate Total Allocation (Only active, non-deleted items)
+$stmt = $pdo->prepare("SELECT SUM(amount) FROM budget_allocations WHERE user_id = ? AND is_deleted = 0");
 $stmt->execute([$_SESSION['user_id']]);
 $total_allocation = $stmt->fetchColumn() ?: 0;
 // 6. Fetch "Total Income"
@@ -76,6 +82,12 @@ foreach ($chart_data as $row) {
     $data[] = $row['total'];
 }
 include 'includes/header.php';
+
+// Display CSRF error if any
+if (isset($_SESSION['csrf_error'])) {
+    echo '<div class="bg-red-500/10 border border-red-500/50 text-red-400 px-4 py-3 rounded mb-6 text-sm">' . htmlspecialchars($_SESSION['csrf_error']) . '</div>';
+    unset($_SESSION['csrf_error']);
+}
 ?>
 <!-- Main Grid Layout -->
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -176,6 +188,7 @@ include 'includes/header.php';
                     </select>
                 </div>
                 <input type="hidden" name="add_allocation" value="1">
+                <?php csrf_field(); ?>
                 <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold py-3 rounded-lg shadow-lg shadow-indigo-500/20 transition transform hover:scale-[1.02]">
                     Split Income
                 </button>

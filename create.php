@@ -20,14 +20,21 @@ try {
 }
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    // CSRF validation
+    if (!validate_csrf_token($_POST['csrf_token'] ?? '')) {
+        $errors['general'] = "Invalid security token. Please try again.";
+    }
+
     $amount = clean_input($_POST['amount']);
     $description = clean_input($_POST['description']);
     $category_id = clean_input($_POST['category_id']);
     $date = clean_input($_POST['transaction_date']);
 
-    if (empty($amount) || !is_numeric($amount) || $amount <= 0) $errors['amount'] = "Enter a valid amount";
-    if (empty($category_id)) $errors['category_id'] = "Select a category";
-    if (empty($date)) $errors['date'] = "Select a date";
+    if (empty($errors)) {
+        if (empty($amount) || !is_numeric($amount) || $amount <= 0) $errors['amount'] = "Enter a valid amount";
+        if (empty($category_id)) $errors['category_id'] = "Select a category";
+        if (empty($date)) $errors['date'] = "Select a date";
+    }
 
     if (empty($errors)) {
         try {
@@ -56,6 +63,7 @@ include 'includes/header.php';
         <?php endif; ?>
 
         <form action="create.php" method="POST" class="space-y-6">
+            <?php csrf_field(); ?>
             <div>
                 <label class="block text-sm font-medium text-gray-400 mb-2">Amount (ETB)</label>
                 <input type="number" step="0.01" name="amount" value="<?php echo htmlspecialchars($amount); ?>" autofocus

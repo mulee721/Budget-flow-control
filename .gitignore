@@ -1,0 +1,19 @@
+
+cookies.txt
+cookies_php.txt
+# Session and cookie files
+cookies.txt
+cookies_php.txt
+
+# Environment and private configuration
+.env
+.env.*
+!.env.example
+
+# Dependencies
+vendor/
+node_modules/
+
+# Temporary files
+*.log
+test_db.php

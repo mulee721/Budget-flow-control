@@ -75,7 +75,7 @@ include 'includes/header.php';
             
             <?php if (count($results) > 0): ?>
                 <div class="overflow-x-auto">
-                    <table class="w-full text-lefts">
+                    <table class="w-full text-left">
                         <thead>
                             <tr class="text-gray-400 border-b border-gray-700">
                                 <th class="pb-3">Date</th>
