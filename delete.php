@@ -2,8 +2,15 @@
 // delete.php
 require_once 'includes/auth_check.php';
 require_once 'includes/db.php';
+require_once 'includes/functions.php';
 
 if (isset($_GET['id'])) {
+    // CSRF validation
+    if (!validate_csrf_token($_GET['csrf_token'] ?? '')) {
+        header("Location: view_all.php");
+        exit();
+    }
+
     $id = $_GET['id'];
     
     // Validate it's a number

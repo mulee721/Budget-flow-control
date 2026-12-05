@@ -1,19 +1,72 @@
+# ============================================================
+# BudgetFlow — .gitignore
+# ============================================================
 
-cookies.txt
-cookies_php.txt
-# Session and cookie files
-cookies.txt
-cookies_php.txt
+# ── Database credentials (NEVER commit) ─────────────────────
+includes/db.php
 
-# Environment and private configuration
+# ── Environment files ────────────────────────────────────────
 .env
 .env.*
 !.env.example
 
-# Dependencies
-vendor/
-node_modules/
-
-# Temporary files
-*.log
+# ── Temporary / debug / setup scripts ────────────────────────
+fix_admin.php
+run_migration.php
+setup_super_admin.php
+diag.php
 test_db.php
+check_db.php
+debug_session.php
+*.temp.php
+
+# ── Session & cookie dumps ───────────────────────────────────
+cookies.txt
+cookies_php.txt
+*.session
+
+# ── OS junk ──────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# ── IDE / editor folders ─────────────────────────────────────
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+nbproject/
+
+# ── PHP / Composer ───────────────────────────────────────────
+vendor/
+composer.lock
+
+# ── Node (if ever added) ─────────────────────────────────────
+node_modules/
+package-lock.json
+npm-debug.log*
+
+# ── Logs ─────────────────────────────────────────────────────
+*.log
+logs/
+error_log
+
+# ── Uploaded user files (if added later) ─────────────────────
+uploads/
+storage/
+
+# ── Compiled / generated ─────────────────────────────────────
+*.min.css
+*.min.js
+dist/
+build/
+
+# ── PHPUnit ──────────────────────────────────────────────────
+.phpunit.result.cache
+coverage/
+
+# ── Password reset (keep out of version control if you store tokens locally) ─
+# password_reset_tokens are in DB, so the PHP files are safe to commit.
+# But add this if you ever log tokens to files:
+reset_tokens.log

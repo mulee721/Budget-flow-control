@@ -1,71 +1,122 @@
-# BudgetFlow
+# BudgetFlow — Personal Finance Manager
 
-A student expense tracker built with PHP and MySQL.
+A full-stack PHP/MySQL personal finance web application with a Super Admin system and individual user dashboards.
 
-## How to Run
-
-### 1. Requirements
-*   A localized server stack like **XAMPP**, **WAMP**, or **MAMP**.
-    *   **PHP 8+**
-    *   **MySQL Database**
-
-### 2. Setup Database (Important!)
-
-The database requires **three** SQL files to be imported in order:
-
-1.  Start your MySQL module (e.g., via XAMPP Control Panel).
-2.  Open your database management tool (usually [http://localhost/phpmyadmin](http://localhost/phpmyadmin)).
-3.  Create a new empty database named `budgetflow_db`.
-4.  Select the `budgetflow_db` database, then go to the **Import** tab.
-5.  Import the files **in this exact order**:
-    *   **1st**: `database/schema.sql` — creates `users`, `categories`, and `transactions` tables
-    *   **2nd**: `database/update_schema.sql` — creates `budget_allocations` table
-    *   **3rd**: `database/update_schema_v2.sql` — adds `category_id` and `is_deleted` columns
-
-> **Easier option**: Import `database/setup.sql` which combines all steps into one file.
-
-### 3. Setup Project
-1.  Move this entire `Budget-flow-control` folder into your server's web root directory.
-    *   **XAMPP**: `C:\xampp\htdocs\`
-    *   **WAMP**: `C:\wamp64\www\`
-2.  Configuration:
-    *   Open `includes/db.php`.
-    *   Ensure `$user` and `$pass` match your database credentials (default for XAMPP is user: `root`, password: empty).
-
-### 4. Verify Database Connection
-Before using the app, run the built-in database test:
-
-*   Navigate to: `http://localhost/Budget-flow-control/test_db.php`
-*   This verifies all tables exist, sample data is present, and read/write operations work.
-
-### 5. Application Access
-*   Open `http://localhost/Budget-flow-control/` to view the landing page.
-*   Use **Get started** to create an account or **Log in** to access an existing account.
-
-## Login Credentials
-*   Users register their own accounts.
-*   Once registered, use those credentials to login.
+---
 
 ## Project Structure
+
 ```
 Budget-flow-control/
-├── index.php            # Public landing page
-├── api/                 # JSON API endpoints
-├── css/                 # App and landing page stylesheets
-├── database/            # SQL schema files
-├── html/                # Static HTML templates
-├── includes/            # PHP includes (db, auth, functions, header, footer)
-├── test_db.php          # Database connectivity test
-├── create.php           # Add new transaction
-├── dashboard.php        # Dashboard with budget allocations
-├── login.php            # User login
-├── logout.php           # User logout
-├── register.php         # User registration
-├── report.php           # Financial reports
-├── search.php           # Transaction search/filter
-├── update.php           # Edit transaction
-├── view_all.php         # List all transactions
-├── delete.php           # Delete transaction
-├── export.php           # Export transactions to CSV
+│
+├── index.php               # Landing page
+├── login.php               # Login (all roles)
+├── register.php            # User registration
+├── logout.php              # Session destroy
+│
+├── dashboard.php           # User: Overview
+├── view_all.php            # User: Transactions
+├── create.php              # User: Add transaction
+├── update.php              # User: Edit transaction
+├── delete.php              # User: Delete transaction
+├── budgets.php             # User: Monthly budgets
+├── savings.php             # User: Savings goals
+├── search.php              # User: Search
+├── report.php              # User: Reports & charts
+├── notifications.php       # User: Alerts
+├── settings.php            # User: Profile & preferences
+├── export.php              # User: CSV export
+│
+├── admin/                  # Super Admin area
+│   ├── index.php           # Dashboard overview
+│   ├── create_user.php     # Create user accounts
+│   ├── users.php           # Manage users
+│   ├── analytics.php       # System analytics
+│   ├── reports.php         # Financial reports
+│   ├── activity_log.php    # Audit trail
+│   ├── announcements.php   # Notifications
+│   ├── categories.php      # Category management
+│   ├── settings.php        # System settings
+│   └── auth_check.php      # Admin-only guard
+│
+├── includes/               # Shared PHP includes
+│   ├── db.php              # PDO database connection
+│   ├── functions.php       # Helpers (CSRF, validation…)
+│   ├── auth_check.php      # User session guard
+│   ├── header.php          # Sidebar nav + topbar
+│   └── footer.php          # Scripts + closing tags
+│
+├── database/               # SQL migration files
+│   ├── setup.sql           # Initial schema
+│   ├── super_admin_migration.sql  # Adds role/status columns
+│   └── update_schema*.sql  # Incremental migrations
+│
+├── assets/
+│   ├── css/
+│   │   ├── style.css       # Dashboard styles (legacy)
+│   │   └── landing.css     # Landing page styles (legacy)
+│   └── img/
+│       └── budgetflow-logo.png
+│
+├── api/                    # Legacy API endpoints (unused)
+│
+├── docs/                   # Developer documentation
+│   ├── AUTH_QUICKSTART.md
+│   ├── RBAC_GUIDE.md
+│   └── …
+│
 └── README.md
 ```
+
+---
+
+## Setup
+
+1. Import `database/setup.sql` into MySQL (creates `budgetflow_db`)
+2. Run `database/super_admin_migration.sql` via phpMyAdmin
+3. Set super admin role in DB:
+   ```sql
+   ALTER TABLE users MODIFY COLUMN role ENUM('user','admin','super_admin','suspended') DEFAULT 'user';
+   UPDATE users SET role='super_admin' WHERE username='superadmin';
+   ```
+4. Configure DB credentials in `includes/db.php`
+5. Visit `http://localhost/Budget-flow-control/`
+
+---
+
+## Roles
+
+| Role | Access |
+|------|--------|
+| `super_admin` | Full admin dashboard — manage users, categories, system settings |
+| `user` | Personal dashboard — transactions, budgets, savings, reports |
+
+---
+
+## User Dashboard Pages
+
+| Nav Label | File | Actions |
+|-----------|------|---------|
+| Overview | dashboard.php | Balance, income, expenses, savings, recent transactions |
+| Transactions | view_all.php | Add, edit, delete; filter; export CSV |
+| Budgets | budgets.php | Monthly limits per category; progress bars |
+| Savings | savings.php | Goals with target, deadline, progress rings |
+| Search | search.php | Filter by keyword, category, date, type |
+| Reports | report.php | Charts, date range, CSV download |
+| Alerts | notifications.php | Read, mark as read, clear budget warnings |
+| Settings | settings.php | Profile, password, currency, theme |
+
+---
+
+## Admin Dashboard Pages
+
+| Nav Label | File | Actions |
+|-----------|------|---------|
+| Overview | admin/index.php | Platform KPIs, growth chart, recent users |
+| Add User | admin/create_user.php | Create new user accounts |
+| Users | admin/users.php | View, edit, activate/deactivate, delete |
+| Analytics | admin/analytics.php | System-wide stats, charts |
+| Reports | admin/reports.php | Financial data across all users |
+| Activity | admin/activity_log.php | Full admin audit trail |
+| Announcements | admin/announcements.php | Send notifications to users |
+| Settings | admin/settings.php | App name, currency, maintenance mode |

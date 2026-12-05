@@ -62,4 +62,69 @@ function csrf_field() {
     $token = generate_csrf_token();
     echo '<input type="hidden" name="csrf_token" value="' . htmlspecialchars($token, ENT_QUOTES) . '">';
 }
+
+/**
+ * Validate username:
+ *  - 3–30 characters
+ *  - Only letters, numbers, underscores, hyphens
+ */
+function validate_username($username) {
+    $username = trim($username);
+    if (empty($username)) {
+        return "Username is required.";
+    }
+    if (strlen($username) < 3) {
+        return "Username must be at least 3 characters.";
+    }
+    if (strlen($username) > 30) {
+        return "Username must not exceed 30 characters.";
+    }
+    if (!preg_match('/^[a-zA-Z0-9_\-]+$/', $username)) {
+        return "Username can only contain letters, numbers, underscores, and hyphens.";
+    }
+    return null; // No error
+}
+
+/**
+ * Validate password strength:
+ *  - At least 8 characters
+ *  - At least one uppercase letter
+ *  - At least one lowercase letter
+ *  - At least one digit
+ *  - At least one special character
+ */
+function validate_password_strength($password) {
+    if (empty($password)) {
+        return "Password is required.";
+    }
+    if (strlen($password) < 8) {
+        return "Password must be at least 8 characters.";
+    }
+    if (!preg_match('/[A-Z]/', $password)) {
+        return "Password must contain at least one uppercase letter.";
+    }
+    if (!preg_match('/[a-z]/', $password)) {
+        return "Password must contain at least one lowercase letter.";
+    }
+    if (!preg_match('/[0-9]/', $password)) {
+        return "Password must contain at least one number.";
+    }
+    if (!preg_match('/[\W_]/', $password)) {
+        return "Password must contain at least one special character (e.g. !@#\$%).";
+    }
+    return null; // No error
+}
+
+/**
+ * Calculate password strength score (0–4) for the strength meter.
+ * Returns an integer from 0 (very weak) to 4 (strong).
+ */
+function password_strength_score($password) {
+    $score = 0;
+    if (strlen($password) >= 8)          $score++;
+    if (preg_match('/[A-Z]/', $password)) $score++;
+    if (preg_match('/[0-9]/', $password)) $score++;
+    if (preg_match('/[\W_]/', $password)) $score++;
+    return $score;
+}
 ?>
