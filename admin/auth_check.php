@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 /**
  * admin/auth_check.php
  * Guards every admin page.
@@ -7,7 +7,7 @@
 if (session_status() === PHP_SESSION_NONE) session_start();
 
 if (!isset($_SESSION['user_id'])) {
-    header('Location: /Budget-flow-control/login.php');
+    header('Location: /login.php');
     exit;
 }
 
@@ -19,7 +19,7 @@ if (isset($pdo)) {
         $row = $r->fetch();
         if ($row) $_SESSION['role'] = $row['role'];
     } catch (PDOException $e) {
-        // columns may not exist — keep session value
+        // columns may not exist â€” keep session value
     }
 }
 
@@ -27,6 +27,6 @@ $_role = $_SESSION['role'] ?? 'user';
 
 // Allow both 'super_admin' and legacy 'admin'
 if (!in_array($_role, ['super_admin', 'admin'])) {
-    header('Location: /Budget-flow-control/dashboard.php');
+    header('Location: /dashboard.php');
     exit;
 }

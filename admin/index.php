@@ -1,6 +1,6 @@
-<?php
+﻿<?php
 /**
- * admin/index.php — Super Admin Overview Dashboard
+ * admin/index.php â€” Super Admin Overview Dashboard
  * Shows real platform stats: users, activity, finances system-wide.
  */
 require_once __DIR__ . '/auth_check.php';
@@ -9,7 +9,7 @@ require_once __DIR__ . '/../includes/functions.php';
 
 $admin_id = $_SESSION['user_id'];
 
-/* ── Platform stats ─────────────────────────────────────────────────────── */
+/* â”€â”€ Platform stats â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 $total_users   = (int)$pdo->query("SELECT COUNT(*) FROM users WHERE role='user'")->fetchColumn();
 $active_users  = (int)$pdo->query("SELECT COUNT(DISTINCT user_id) FROM transactions WHERE transaction_date >= DATE_SUB(NOW(), INTERVAL 30 DAY)")->fetchColumn();
 $new_signups   = (int)$pdo->query("SELECT COUNT(*) FROM users WHERE role='user' AND created_at >= DATE_SUB(NOW(), INTERVAL 7 DAY)")->fetchColumn();
@@ -17,7 +17,7 @@ $total_txns    = (int)$pdo->query("SELECT COUNT(*) FROM transactions")->fetchCol
 $inactive_users= (int)$pdo->query("SELECT COUNT(*) FROM users WHERE role='user' AND status='inactive'")->fetchColumn();
 $total_cats    = (int)$pdo->query("SELECT COUNT(*) FROM categories WHERE archived=0")->fetchColumn();
 
-/* ── System-wide income & expenses ──────────────────────────────────────── */
+/* â”€â”€ System-wide income & expenses â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 $sys_income = (float)$pdo->query("
     SELECT COALESCE(SUM(t.amount),0) FROM transactions t
     JOIN categories c ON c.id=t.category_id WHERE c.name='Income'")->fetchColumn();
@@ -25,7 +25,7 @@ $sys_expense = (float)$pdo->query("
     SELECT COALESCE(SUM(t.amount),0) FROM transactions t
     JOIN categories c ON c.id=t.category_id WHERE c.name!='Income'")->fetchColumn();
 
-/* ── User growth (last 6 months) ────────────────────────────────────────── */
+/* â”€â”€ User growth (last 6 months) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 $growth_labels = []; $growth_data = [];
 for ($i = 5; $i >= 0; $i--) {
     $ms = date('Y-m-01', strtotime("-$i months"));
@@ -36,14 +36,14 @@ for ($i = 5; $i >= 0; $i--) {
     $growth_data[] = (int)$cnt->fetchColumn();
 }
 
-/* ── Recent activity log ────────────────────────────────────────────────── */
+/* â”€â”€ Recent activity log â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 $logs = $pdo->query("
     SELECT al.*, u.username FROM activity_log al
     JOIN users u ON u.id = al.admin_id
     ORDER BY al.created_at DESC LIMIT 8
 ")->fetchAll();
 
-/* ── 5 most recently registered users ──────────────────────────────────── */
+/* â”€â”€ 5 most recently registered users â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 $recent_users = $pdo->query("
     SELECT id, username, email, status, created_at FROM users
     WHERE role='user' ORDER BY created_at DESC LIMIT 5
@@ -57,10 +57,10 @@ include __DIR__ . '/../includes/header.php';
 <!-- Page heading -->
 <div style="margin-bottom:28px">
     <h2 style="font-size:1.6rem;font-weight:800;color:var(--text);margin:0">Dashboard Overview</h2>
-    <p style="color:var(--muted);font-size:.9rem;margin:4px 0 0">Platform health at a glance — <?php echo date('l, F j Y'); ?></p>
+    <p style="color:var(--muted);font-size:.9rem;margin:4px 0 0">Platform health at a glance â€” <?php echo date('l, F j Y'); ?></p>
 </div>
 
-<!-- ── KPI Cards ─────────────────────────────────────────────────────────── -->
+<!-- â”€â”€ KPI Cards â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:28px">
 
     <?php
@@ -88,13 +88,13 @@ include __DIR__ . '/../includes/header.php';
     <?php endforeach; ?>
 </div>
 
-<!-- ── Charts + Recent Activity ─────────────────────────────────────────── -->
+<!-- â”€â”€ Charts + Recent Activity â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
 <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:20px;margin-bottom:24px">
 
     <!-- Growth Chart -->
     <div class="card">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
-            <div class="card-title" style="margin:0">User Growth — Last 6 Months</div>
+            <div class="card-title" style="margin:0">User Growth â€” Last 6 Months</div>
         </div>
         <canvas id="growthChart" height="140"></canvas>
     </div>
@@ -103,7 +103,7 @@ include __DIR__ . '/../includes/header.php';
     <div class="card">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
             <div class="card-title" style="margin:0">Recent Activity</div>
-            <a href="/Budget-flow-control/admin/activity_log.php" style="font-size:.78rem;color:var(--primary);text-decoration:none">View all →</a>
+            <a href="/admin/activity_log.php" style="font-size:.78rem;color:var(--primary);text-decoration:none">View all â†’</a>
         </div>
         <?php if (empty($logs)): ?>
             <p style="color:var(--muted);font-size:.84rem;text-align:center;padding:20px 0">No activity yet.</p>
@@ -127,18 +127,18 @@ include __DIR__ . '/../includes/header.php';
     </div>
 </div>
 
-<!-- ── Recently Registered Users ────────────────────────────────────────── -->
+<!-- â”€â”€ Recently Registered Users â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
 <div class="card">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
         <div class="card-title" style="margin:0">Recently Registered Users</div>
-        <a href="/Budget-flow-control/admin/users.php" style="font-size:.78rem;color:var(--primary);text-decoration:none">Manage all →</a>
+        <a href="/admin/users.php" style="font-size:.78rem;color:var(--primary);text-decoration:none">Manage all â†’</a>
     </div>
     <div style="overflow-x:auto">
         <table class="data-table">
             <thead><tr><th>User</th><th>Email</th><th>Status</th><th>Joined</th><th style="text-align:right">Action</th></tr></thead>
             <tbody>
             <?php if (empty($recent_users)): ?>
-                <tr><td colspan="5" style="text-align:center;padding:24px;color:var(--muted)">No users yet. <a href="/Budget-flow-control/admin/users.php" style="color:var(--primary)">Create the first one</a>.</td></tr>
+                <tr><td colspan="5" style="text-align:center;padding:24px;color:var(--muted)">No users yet. <a href="/admin/users.php" style="color:var(--primary)">Create the first one</a>.</td></tr>
             <?php endif; ?>
             <?php foreach ($recent_users as $u): ?>
             <tr>
@@ -150,11 +150,11 @@ include __DIR__ . '/../includes/header.php';
                         <span style="font-weight:600;color:var(--text)"><?php echo htmlspecialchars($u['username']); ?></span>
                     </div>
                 </td>
-                <td style="color:var(--muted);font-size:.82rem"><?php echo htmlspecialchars($u['email'] ?? '—'); ?></td>
+                <td style="color:var(--muted);font-size:.82rem"><?php echo htmlspecialchars($u['email'] ?? 'â€”'); ?></td>
                 <td><?php echo $u['status']==='active' ? '<span class="badge badge-green">Active</span>' : '<span class="badge badge-red">Inactive</span>'; ?></td>
                 <td style="color:var(--muted);font-size:.8rem"><?php echo date('M d, Y', strtotime($u['created_at'])); ?></td>
                 <td style="text-align:right">
-                    <a href="/Budget-flow-control/admin/users.php" class="btn btn-ghost btn-sm">Manage</a>
+                    <a href="/admin/users.php" class="btn btn-ghost btn-sm">Manage</a>
                 </td>
             </tr>
             <?php endforeach; ?>

@@ -1,6 +1,6 @@
-<?php
+﻿<?php
 /**
- * admin/create_user.php — Create User Account (Super Admin only)
+ * admin/create_user.php â€” Create User Account (Super Admin only)
  */
 require_once __DIR__ . '/auth_check.php';
 require_once __DIR__ . '/../includes/db.php';
@@ -79,7 +79,7 @@ include __DIR__ . '/../includes/header.php';
                        value="<?php echo htmlspecialchars($uname ?? ''); ?>"
                        placeholder="e.g. john_doe" minlength="3" maxlength="30"
                        autocomplete="off">
-                <p style="font-size:.72rem;color:var(--muted);margin-top:5px">3–30 characters. Letters, numbers, underscore, hyphen only.</p>
+                <p style="font-size:.72rem;color:var(--muted);margin-top:5px">3â€“30 characters. Letters, numbers, underscore, hyphen only.</p>
             </div>
 
             <div>
@@ -126,7 +126,7 @@ include __DIR__ . '/../includes/header.php';
                     <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
                     Create Account
                 </button>
-                <a href="/Budget-flow-control/admin/users.php" class="btn btn-ghost">View All Users</a>
+                <a href="/admin/users.php" class="btn btn-ghost">View All Users</a>
             </div>
         </form>
     </div>

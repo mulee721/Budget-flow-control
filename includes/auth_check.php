@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 /**
  * includes/auth_check.php
  * Guards regular-user pages.
@@ -7,7 +7,7 @@
 if (session_status() === PHP_SESSION_NONE) session_start();
 
 if (!isset($_SESSION['user_id'])) {
-    header('Location: /Budget-flow-control/login.php');
+    header('Location: /login.php');
     exit;
 }
 
@@ -22,7 +22,7 @@ if (isset($pdo)) {
             $_SESSION['status'] = $row['status'];
         }
     } catch (PDOException $e) {
-        // columns may not exist — keep session values
+        // columns may not exist â€” keep session values
     }
 }
 
@@ -31,13 +31,13 @@ $_status = $_SESSION['status'] ?? 'active';
 
 // Admins must use the admin area
 if (in_array($_role, ['super_admin', 'admin'])) {
-    header('Location: /Budget-flow-control/admin/index.php');
+    header('Location: /admin/index.php');
     exit;
 }
 
 // Suspended / inactive users are blocked
 if ($_status === 'inactive' || $_role === 'suspended') {
     session_destroy();
-    header('Location: /Budget-flow-control/login.php?err=suspended');
+    header('Location: /login.php?err=suspended');
     exit;
 }

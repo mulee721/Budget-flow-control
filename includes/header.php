@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 // includes/header.php
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -18,7 +18,7 @@ if (isset($_SESSION['user_id']) && isset($pdo)) {
             $_SESSION['role'] = $row['role'];
         }
     } catch (PDOException $e) {
-        // role column missing — do nothing, keep session value
+        // role column missing â€” do nothing, keep session value
     }
 }
 
@@ -84,7 +84,7 @@ if (isset($_SESSION['user_id']) && isset($pdo)) {
             margin: 0;
         }
 
-        /* ── Sidebar ───────────────────────────────────────────────────────── */
+        /* â”€â”€ Sidebar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         #sidebar {
             position: fixed;
             top: 0; left: 0;
@@ -181,7 +181,7 @@ if (isset($_SESSION['user_id']) && isset($pdo)) {
         }
         .logout-btn:hover { color: #fca5a5; }
 
-        /* ── Top bar ───────────────────────────────────────────────────────── */
+        /* â”€â”€ Top bar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         #topbar {
             position: fixed;
             top: 0; left: 240px; right: 0;
@@ -221,7 +221,7 @@ if (isset($_SESSION['user_id']) && isset($pdo)) {
             border: 2px solid var(--card);
         }
 
-        /* ── Main content area ─────────────────────────────────────────────── */
+        /* â”€â”€ Main content area â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         #main-content {
             margin-left: 240px;
             margin-top: 60px;
@@ -231,7 +231,7 @@ if (isset($_SESSION['user_id']) && isset($pdo)) {
         }
         #main-content.full { margin-left: 0; }
 
-        /* ── Card system ───────────────────────────────────────────────────── */
+        /* â”€â”€ Card system â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .card {
             background: var(--card);
             border: 1px solid var(--border);
@@ -248,7 +248,7 @@ if (isset($_SESSION['user_id']) && isset($pdo)) {
             display: flex; align-items: center; gap: 8px;
         }
 
-        /* ── Stat cards ────────────────────────────────────────────────────── */
+        /* â”€â”€ Stat cards â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 16px; margin-bottom: 24px; }
         .stat-card {
             background: var(--card);
@@ -269,7 +269,7 @@ if (isset($_SESSION['user_id']) && isset($pdo)) {
         .stat-up    { color: var(--income); }
         .stat-down  { color: var(--expense); }
 
-        /* ── Balance hero card ─────────────────────────────────────────────── */
+        /* â”€â”€ Balance hero card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .balance-card {
             background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
             border-radius: 16px;
@@ -295,7 +295,7 @@ if (isset($_SESSION['user_id']) && isset($pdo)) {
         .balance-item-label { font-size: .72rem; opacity: .7; }
         .balance-item-val   { font-size: .95rem; font-weight: 600; margin-top: 2px; }
 
-        /* ── Progress bars ─────────────────────────────────────────────────── */
+        /* â”€â”€ Progress bars â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .progress-track {
             width: 100%; height: 8px; border-radius: 999px;
             background: rgba(0,0,0,0.08);
@@ -312,7 +312,7 @@ if (isset($_SESSION['user_id']) && isset($pdo)) {
         .progress-blue   { background: var(--savings); }
         .progress-indigo { background: var(--primary); }
 
-        /* ── Tables ────────────────────────────────────────────────────────── */
+        /* â”€â”€ Tables â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .data-table { width: 100%; border-collapse: collapse; font-size: .84rem; }
         .data-table th {
             text-align: left; padding: 10px 14px;
@@ -329,7 +329,7 @@ if (isset($_SESSION['user_id']) && isset($pdo)) {
         .data-table tr:hover td { background: rgba(99,102,241,.03); }
         [data-theme="dark"] .data-table tr:hover td { background: rgba(255,255,255,.02); }
 
-        /* ── Badges ────────────────────────────────────────────────────────── */
+        /* â”€â”€ Badges â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .badge {
             display: inline-flex; align-items: center;
             padding: 2px 10px; border-radius: 999px;
@@ -342,7 +342,7 @@ if (isset($_SESSION['user_id']) && isset($pdo)) {
         .badge-indigo { background: rgba(99,102,241,.12); color: #6366f1; }
         .badge-gray   { background: rgba(100,116,139,.12); color: #64748b; }
 
-        /* ── Buttons ───────────────────────────────────────────────────────── */
+        /* â”€â”€ Buttons â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .btn {
             display: inline-flex; align-items: center; gap: 6px;
             padding: 8px 16px; border-radius: 10px;
@@ -357,7 +357,7 @@ if (isset($_SESSION['user_id']) && isset($pdo)) {
         .btn-ghost   { background: transparent; border: 1px solid var(--border); color: var(--text); }
         .btn-sm      { padding: 5px 12px; font-size: .78rem; }
 
-        /* ── Form inputs ───────────────────────────────────────────────────── */
+        /* â”€â”€ Form inputs â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .form-input, .form-select {
             width: 100%; padding: 9px 14px;
             background: var(--bg); color: var(--text);
@@ -375,18 +375,18 @@ if (isset($_SESSION['user_id']) && isset($pdo)) {
         }
         .form-label { display: block; font-size: .78rem; font-weight: 500; color: var(--muted); margin-bottom: 5px; }
 
-        /* ── Amount colors ─────────────────────────────────────────────────── */
+        /* â”€â”€ Amount colors â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .amount-income  { color: var(--income);  font-weight: 600; }
         .amount-expense { color: var(--expense); font-weight: 600; }
 
-        /* ── Circular progress (savings) ───────────────────────────────────── */
+        /* â”€â”€ Circular progress (savings) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         .ring-container { position: relative; display: inline-flex; align-items: center; justify-content: center; }
         .ring-container svg { transform: rotate(-90deg); }
         .ring-bg   { fill: none; stroke: rgba(99,102,241,.1); }
         .ring-fill { fill: none; stroke-linecap: round; transition: stroke-dashoffset .8s cubic-bezier(.4,0,.2,1); }
         .ring-label { position: absolute; text-align: center; }
 
-        /* ── Responsive ────────────────────────────────────────────────────── */
+        /* â”€â”€ Responsive â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
         @media (max-width: 768px) {
             #sidebar { transform: translateX(-240px); }
             #sidebar.open { transform: translateX(0); }
@@ -411,11 +411,11 @@ if (isset($_SESSION['user_id']) && isset($pdo)) {
 
 <?php if (isset($_SESSION['user_id'])): ?>
 
-<!-- ── Sidebar ──────────────────────────────────────────────────────────── -->
+<!-- â”€â”€ Sidebar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
 <aside id="sidebar">
     <!-- Brand -->
     <div class="sidebar-brand">
-        <a href="<?php echo $is_admin ? '/Budget-flow-control/admin/index.php' : '/Budget-flow-control/dashboard.php'; ?>">
+        <a href="<?php echo $is_admin ? '/admin/index.php' : '/dashboard.php'; ?>">
             <div class="brand-icon">BF</div>
             <span class="brand-name">BudgetFlow</span>
         </a>
@@ -424,8 +424,8 @@ if (isset($_SESSION['user_id']) && isset($pdo)) {
     <!-- Nav items -->
     <div class="nav-items">
         <?php if ($is_admin): ?>
-        <!-- ── SUPER ADMIN Navigation ──────────────────────────────── -->
-        <a href="/Budget-flow-control/admin/index.php"
+        <!-- â”€â”€ SUPER ADMIN Navigation â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+        <a href="/admin/index.php"
            class="nav-link <?php echo $current_page === 'index.php' ? 'active' : ''; ?>">
             <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
@@ -434,7 +434,7 @@ if (isset($_SESSION['user_id']) && isset($pdo)) {
             Overview
         </a>
 
-        <a href="/Budget-flow-control/admin/create_user.php"
+        <a href="/admin/create_user.php"
            class="nav-link <?php echo $current_page === 'create_user.php' ? 'active' : ''; ?>">
             <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
@@ -442,7 +442,7 @@ if (isset($_SESSION['user_id']) && isset($pdo)) {
             Add User
         </a>
 
-        <a href="/Budget-flow-control/admin/users.php"
+        <a href="/admin/users.php"
            class="nav-link <?php echo $current_page === 'users.php' ? 'active' : ''; ?>">
             <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
@@ -450,7 +450,7 @@ if (isset($_SESSION['user_id']) && isset($pdo)) {
             Users
         </a>
 
-        <a href="/Budget-flow-control/admin/analytics.php"
+        <a href="/admin/analytics.php"
            class="nav-link <?php echo $current_page === 'analytics.php' ? 'active' : ''; ?>">
             <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
@@ -458,7 +458,7 @@ if (isset($_SESSION['user_id']) && isset($pdo)) {
             Analytics
         </a>
 
-        <a href="/Budget-flow-control/admin/reports.php"
+        <a href="/admin/reports.php"
            class="nav-link <?php echo $current_page === 'reports.php' ? 'active' : ''; ?>">
             <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/>
@@ -467,7 +467,7 @@ if (isset($_SESSION['user_id']) && isset($pdo)) {
             Reports
         </a>
 
-        <a href="/Budget-flow-control/admin/activity_log.php"
+        <a href="/admin/activity_log.php"
            class="nav-link <?php echo $current_page === 'activity_log.php' ? 'active' : ''; ?>">
             <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
@@ -476,7 +476,7 @@ if (isset($_SESSION['user_id']) && isset($pdo)) {
             Activity
         </a>
 
-        <a href="/Budget-flow-control/admin/announcements.php"
+        <a href="/admin/announcements.php"
            class="nav-link <?php echo $current_page === 'announcements.php' ? 'active' : ''; ?>">
             <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
@@ -484,7 +484,7 @@ if (isset($_SESSION['user_id']) && isset($pdo)) {
             Announcements
         </a>
 
-        <a href="/Budget-flow-control/admin/settings.php"
+        <a href="/admin/settings.php"
            class="nav-link <?php echo $current_page === 'settings.php' ? 'active' : ''; ?>">
             <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
@@ -494,38 +494,38 @@ if (isset($_SESSION['user_id']) && isset($pdo)) {
         </a>
 
         <?php else: ?>
-        <!-- ── REGULAR USER Navigation ─────────────────────────────── -->
-        <a href="/Budget-flow-control/dashboard.php"
+        <!-- â”€â”€ REGULAR USER Navigation â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+        <a href="/dashboard.php"
            class="nav-link <?php echo $current_page === 'dashboard.php' ? 'active' : ''; ?>">
             <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
             Overview
         </a>
-        <a href="/Budget-flow-control/view_all.php"
+        <a href="/view_all.php"
            class="nav-link <?php echo in_array($current_page, ['view_all.php','create.php','update.php','delete.php']) ? 'active' : ''; ?>">
             <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
             Transactions
         </a>
-        <a href="/Budget-flow-control/budgets.php"
+        <a href="/budgets.php"
            class="nav-link <?php echo $current_page === 'budgets.php' ? 'active' : ''; ?>">
             <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
             Budgets
         </a>
-        <a href="/Budget-flow-control/savings.php"
+        <a href="/savings.php"
            class="nav-link <?php echo $current_page === 'savings.php' ? 'active' : ''; ?>">
             <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
             Savings
         </a>
-        <a href="/Budget-flow-control/search.php"
+        <a href="/search.php"
            class="nav-link <?php echo $current_page === 'search.php' ? 'active' : ''; ?>">
             <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
             Search
         </a>
-        <a href="/Budget-flow-control/report.php"
+        <a href="/report.php"
            class="nav-link <?php echo $current_page === 'report.php' ? 'active' : ''; ?>">
             <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/><path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/></svg>
             Reports
         </a>
-        <a href="/Budget-flow-control/notifications.php"
+        <a href="/notifications.php"
            class="nav-link <?php echo $current_page === 'notifications.php' ? 'active' : ''; ?>">
             <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
             Alerts
@@ -533,7 +533,7 @@ if (isset($_SESSION['user_id']) && isset($pdo)) {
                 <span class="nav-badge"><?php echo $unread_count; ?></span>
             <?php endif; ?>
         </a>
-        <a href="/Budget-flow-control/settings.php"
+        <a href="/settings.php"
            class="nav-link <?php echo $current_page === 'settings.php' ? 'active' : ''; ?>">
             <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
             Settings
@@ -549,7 +549,7 @@ if (isset($_SESSION['user_id']) && isset($pdo)) {
             <div>
                 <div class="user-name"><?php echo htmlspecialchars($_SESSION['username'] ?? ''); ?></div>
                 <div class="user-role"><?php echo $is_admin ? 'Super Admin' : 'User'; ?></div>            </div>
-            <a href="/Budget-flow-control/logout.php" class="logout-btn" title="Logout">
+            <a href="/logout.php" class="logout-btn" title="Logout">
                 <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
                 </svg>
@@ -561,7 +561,7 @@ if (isset($_SESSION['user_id']) && isset($pdo)) {
 <!-- Sidebar overlay (mobile) -->
 <div id="sidebar-overlay" onclick="toggleSidebar()"></div>
 
-<!-- ── Top bar ───────────────────────────────────────────────────────────── -->
+<!-- â”€â”€ Top bar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
 <header id="topbar">
     <button class="topbar-toggle" onclick="toggleSidebar()" aria-label="Toggle sidebar">
         <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -578,7 +578,7 @@ if (isset($_SESSION['user_id']) && isset($pdo)) {
             </svg>
         </button>
         <!-- Notifications -->
-        <a href="/Budget-flow-control/notifications.php" class="icon-btn" title="Notifications">
+        <a href="/notifications.php" class="icon-btn" title="Notifications">
             <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
             </svg>
@@ -587,19 +587,19 @@ if (isset($_SESSION['user_id']) && isset($pdo)) {
             <?php endif; ?>
         </a>
         <!-- User avatar -->
-        <a href="/Budget-flow-control/settings.php" class="user-avatar" style="width:32px;height:32px;font-size:.72rem;text-decoration:none;">
+        <a href="/settings.php" class="user-avatar" style="width:32px;height:32px;font-size:.72rem;text-decoration:none;">
             <?php echo strtoupper(substr($_SESSION['username'] ?? 'U', 0, 1)); ?>
         </a>
     </div>
 </header>
 
-<!-- ── Main content ──────────────────────────────────────────────────────── -->
+<!-- â”€â”€ Main content â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
 <main id="main-content">
 
 <?php endif; ?>
 
 <script>
-// ── Sidebar toggle ───────────────────────────────────────────────────────
+// â”€â”€ Sidebar toggle â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 function toggleSidebar() {
     const sb  = document.getElementById('sidebar');
     const tb  = document.getElementById('topbar');
@@ -616,19 +616,19 @@ function toggleSidebar() {
     }
 }
 
-// ── Set page title from <h1> or document.title ──────────────────────────
+// â”€â”€ Set page title from <h1> or document.title â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 document.addEventListener('DOMContentLoaded', function () {
     const h1 = document.querySelector('h1');
     const el = document.getElementById('page-title-text');
     if (el && h1) el.textContent = h1.textContent.trim();
 });
 
-// ── Theme toggle ─────────────────────────────────────────────────────────
+// â”€â”€ Theme toggle â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 function toggleTheme() {
     const html  = document.documentElement;
     const theme = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     html.setAttribute('data-theme', theme);
     // Persist via fetch (best-effort, no blocking)
-    fetch('/Budget-flow-control/api/settings.php?action=theme&value=' + theme);
+    fetch('/api/settings.php?action=theme&value=' + theme);
 }
 </script>
